@@ -23,17 +23,17 @@ jobs:
           node-version: 20
 
       - name: Install frontend dependencies
-        working-directory: ./frontend
+        working-directory: ./my-project
         run: npm ci
 
       - name: Build frontend
-        working-directory: ./frontend
+        working-directory: ./my-project
         run: npm run build
 
       - name: Install backend dependencies
-        working-directory: ./backend
+        working-directory: ./server
         run: npm ci
 
       - name: Run API tests
-        working-directory: ./backend
+        working-directory: ./server
         run: npm test
