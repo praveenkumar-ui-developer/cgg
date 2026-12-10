@@ -4,7 +4,7 @@ import dotenv from 'dotenv'
 const app = express();
 
 app.use(express.json());
-
+   
 // Temporary database
 let users = [
     { id: 1, name: "Praveen", email: "praveen@gmail.com" },
