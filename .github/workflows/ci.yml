@@ -1,4 +1,3 @@
-
 name: React Express CI
 
 on:
@@ -37,3 +36,17 @@ jobs:
       - name: Run API tests
         working-directory: ./server
         run: npm test
+
+  snyk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Snyk security check on server and my-project
+        uses: snyk/actions/node@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --all-projects --severity-threshold=high
