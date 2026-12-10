@@ -5,7 +5,7 @@ const app = express();
 
 app.use(express.json());
    
-// Temporary database
+// Temporary 
 let users = [
     { id: 1, name: "Praveen", email: "praveen@gmail.com" },
     { id: 2, name: "Rahul", email: "rahul@gmail.com" }
